@@ -55,29 +55,6 @@ Monitors live metrics: delay, predicted delay, loss rate, interval, and packet p
 
 Displays graphs in real time for easy analysis.
 
-⚙️ Architecture
-┌────────────────────────────┐
-│         CLIENT              │
-│ ─────────────────────────── │
-│ • Priority Queue (High/Low) │
-│ • Delay Predictor (EMA)     │
-│ • Rate Controller           │
-│ • Loss Handler              │
-│ • Metrics Logger (CSV)      │
-└────────────┬───────────────┘
-             │
-             │  UDP Packets
-             ▼
-┌────────────────────────────┐
-│          SERVER             │
-│ ─────────────────────────── │
-│ • Simulates real network:   │
-│   - Base latency            │
-│   - Jitter & congestion     │
-│   - Random packet loss      │
-│ • Sends ACK with timestamp  │
-│ • Logs delay metrics        │
-└────────────────────────────┘
 
 🧩 Components
 File	Purpose
